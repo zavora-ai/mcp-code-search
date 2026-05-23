@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 400" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="hd" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#7c3aed"/>
+      <stop offset="100%" style="stop-color:#4f46e5"/>
+    </linearGradient>
+  </defs>
+  <rect width="750" height="400" fill="#f8fafc" rx="12"/>
+
+  <!-- Title -->
+  <rect x="225" y="10" width="300" height="30" rx="8" fill="url(#hd)"/>
+  <text x="375" y="30" text-anchor="middle" fill="white" font-size="12" font-weight="bold">mcp-code-search — Architecture</text>
+
+  <!-- MCP Client -->
+  <rect x="275" y="50" width="200" height="36" rx="8" fill="#059669"/>
+  <text x="375" y="73" text-anchor="middle" fill="white" font-size="11" font-weight="bold">MCP Client (Kiro / Claude)</text>
+
+  <line x1="375" y1="86" x2="375" y2="110" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- Server -->
+  <rect x="150" y="115" width="450" height="105" rx="10" fill="white" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="150" y="115" width="450" height="25" rx="10" fill="url(#hd)"/>
+  <rect x="150" y="128" width="450" height="12" fill="url(#hd)"/>
+  <text x="375" y="133" text-anchor="middle" fill="white" font-size="11" font-weight="bold">mcp-code-search (8 tools)</text>
+
+  <rect x="165" y="148" width="130" height="22" rx="4" fill="#eef2ff"/>
+  <text x="230" y="163" text-anchor="middle" font-size="9" fill="#3730a3">semantic_code_search</text>
+  <rect x="305" y="148" width="130" height="22" rx="4" fill="#eef2ff"/>
+  <text x="370" y="163" text-anchor="middle" font-size="9" fill="#3730a3">symbol_lookup</text>
+  <rect x="445" y="148" width="130" height="22" rx="4" fill="#eef2ff"/>
+  <text x="510" y="163" text-anchor="middle" font-size="9" fill="#3730a3">find_references</text>
+
+  <rect x="165" y="176" width="130" height="22" rx="4" fill="#f0fdf4"/>
+  <text x="230" y="191" text-anchor="middle" font-size="9" fill="#166534">get_call_graph</text>
+  <rect x="305" y="176" width="130" height="22" rx="4" fill="#f0fdf4"/>
+  <text x="370" y="191" text-anchor="middle" font-size="9" fill="#166534">get_dependency_graph</text>
+  <rect x="445" y="176" width="130" height="22" rx="4" fill="#f0fdf4"/>
+  <text x="510" y="191" text-anchor="middle" font-size="9" fill="#166534">build_context_pack</text>
+
+  <rect x="235" y="202" width="130" height="18" rx="4" fill="#fef3c7"/>
+  <text x="300" y="214" text-anchor="middle" font-size="8" fill="#92400e">get_codeowners</text>
+  <rect x="375" y="202" width="130" height="18" rx="4" fill="#fef3c7"/>
+  <text x="440" y="214" text-anchor="middle" font-size="8" fill="#92400e">explain_symbol</text>
+
+  <!-- Arrows down -->
+  <line x1="250" y1="220" x2="250" y2="260" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="500" y1="220" x2="500" y2="260" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- Grep/Filesystem -->
+  <rect x="130" y="265" width="240" height="70" rx="10" fill="white" stroke="#2563eb" stroke-width="2"/>
+  <rect x="130" y="265" width="240" height="22" rx="10" fill="#2563eb"/>
+  <rect x="130" y="275" width="240" height="12" fill="#2563eb"/>
+  <text x="250" y="280" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Pattern Search (grep)</text>
+  <text x="250" y="302" text-anchor="middle" font-size="9" fill="#374151">regex · word match · recursive</text>
+  <text x="250" y="318" text-anchor="middle" font-size="8" fill="#6b7280">.rs .ts .py .go .java .js</text>
+
+  <!-- Cargo.toml / CODEOWNERS -->
+  <rect x="400" y="265" width="220" height="70" rx="10" fill="white" stroke="#d97706" stroke-width="2"/>
+  <rect x="400" y="265" width="220" height="22" rx="10" fill="#d97706"/>
+  <rect x="400" y="275" width="220" height="12" fill="#d97706"/>
+  <text x="510" y="280" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Project Files</text>
+  <text x="510" y="302" text-anchor="middle" font-size="9" fill="#374151">Cargo.toml · package.json</text>
+  <text x="510" y="318" text-anchor="middle" font-size="8" fill="#6b7280">CODEOWNERS · go.mod · requirements.txt</text>
+
+  <!-- Filesystem -->
+  <rect x="230" y="350" width="290" height="30" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="375" y="370" text-anchor="middle" font-size="10" fill="#334155">Local Workspace Filesystem</text>
+
+  <line x1="250" y1="335" x2="300" y2="350" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="510" y1="335" x2="460" y2="350" stroke="#64748b" stroke-width="1.5"/>
+
+  <!-- Badge -->
+  <rect x="240" y="388" width="270" height="10" rx="5" fill="#4f46e5" opacity="0.8"/>
+
+  <defs>
+    <marker id="ar" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#64748b"/>
+    </marker>
+  </defs>
+</svg>
