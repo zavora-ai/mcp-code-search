@@ -1,3 +1,4 @@
+use adk_mcp_sdk::{HealthCheck, HealthStatus};
 use rmcp::{handler::server::wrapper::Parameters, schemars, tool, tool_router};
 use serde::Deserialize;
 use std::sync::Arc;
@@ -110,5 +111,16 @@ impl CodeSearchServer {
     async fn explain_symbol(&self, Parameters(i): Parameters<ExplainSymbolInput>) -> String {
         let explanation = self.store.explain_symbol(&i.symbol, i.path.as_deref());
         serde_json::to_string_pretty(&explanation).unwrap()
+    }
+}
+
+#[async_trait::async_trait]
+impl HealthCheck for CodeSearchServer {
+    async fn check_health(&self) -> HealthStatus {
+        HealthStatus {
+            healthy: true,
+            message: Some("operational".into()),
+            latency_ms: Some(1),
+        }
     }
 }

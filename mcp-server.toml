@@ -1,0 +1,67 @@
+server_id = "mcp_code_search"
+display_name = "Code Search"
+version = "1.1.0"
+domain = "developer-tools"
+sdk_version = "0.1.0"
+risk_level = "low"
+writes_allowed = "none"
+transports = ["stdio"]
+credentials = []
+governance_gates = []
+environments = ["development", "staging", "production"]
+
+[[tools]]
+name = "semantic_search"
+description = "Semantic code search — find code by meaning, not just text matching"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "lookup_symbol"
+description = "Look up a symbol definition (function, struct, trait, const, type)"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "find_references"
+description = "Find all references to a symbol across the codebase"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "call_graph"
+description = "Get the call graph for a function (who calls it, what it calls)"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "dependency_graph"
+description = "Get the dependency graph for a module or crate"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "codeowners"
+description = "Get CODEOWNERS for a file or directory path"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "context_pack"
+description = "Build a context pack — gather related files, dependencies, and tests"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "explain_symbol"
+description = "Explain a symbol — definition, signature, doc comments, usage count"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
