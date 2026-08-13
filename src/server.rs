@@ -63,7 +63,7 @@ pub struct CodeSearchServer {
     pub store: Arc<CodeSearchStore>,
 }
 
-#[tool_router(server_handler)]
+#[tool_router]
 impl CodeSearchServer {
     #[tool(description = "Semantic code search — find code by meaning, not just text matching")]
     async fn semantic_code_search(&self, Parameters(i): Parameters<SemanticCodeSearchInput>) -> String {
@@ -123,4 +123,11 @@ impl HealthCheck for CodeSearchServer {
             latency_ms: Some(1),
         }
     }
+}
+
+adk_mcp_sdk::mcp_2026_server! {
+    server: CodeSearchServer,
+    task_tools: ["build_context_pack"],
+    approval_tools: [],
+    cache_ttl_ms: 60_000,
 }
