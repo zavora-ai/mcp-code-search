@@ -160,7 +160,7 @@ If not set, defaults to the current working directory.
 ```toml
 server_id = "mcp_code_search"
 display_name = "Code Search MCP"
-version = "1.0.0"
+version = "1.2.0"
 domain = "developer"
 risk_level = "low"
 writes_allowed = "none"
